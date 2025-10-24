@@ -7,7 +7,7 @@ import Heading from "./components/Heading";
 import Participants from "./components/Participants";
 const App = () => {
   return (
-    <div className="bg-[#2a2d32] h-screen w-screen flex flex-col items-center gap-15">
+    <div className="bg-[#2a2d32] h-screen w-screen flex flex-col items-center justify-center gap-15">
       <Heading />
       <Participants />
       <div className="flex flex-row gap-15">
