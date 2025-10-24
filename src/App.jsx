@@ -12,11 +12,13 @@ const App = () => {
         <p className="text-[#6ff4fd] text-4xl font-bold p-5">CPU: 0</p>
       </div>
       <div className="flex flex-row">
-        <img
-          className="w-30 border-4 border-[#6ff4fd] p-5 rounded-full"
-          src={rockImage}
-          alt="Rock Image"
-        />
+        <div className="border-6 border-[#6ff4fd] p-2 rounded-full">
+          <img
+            className="w-30 border-3 border-[#6ff4fd] p-5 rounded-full"
+            src={rockImage}
+            alt="Rock Image"
+          />
+        </div>
       </div>
     </div>
   );
