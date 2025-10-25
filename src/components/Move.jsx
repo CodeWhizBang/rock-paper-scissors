@@ -4,15 +4,16 @@ import questionMarkImage from "../assets/faq.png";
 import rockImage from "../assets/rock.png";
 import paperImage from "../assets/hand.png";
 import scissorsImage from "../assets/scissors.png";
-import { usePlayer } from "../store/store";
+import { useCpu, usePlayer } from "../store/store";
 const Move = () => {
   const userMove = usePlayer((state) => state.move);
-  const userImage = () => {
-    if (userMove === "ROCK") {
+  const cpuMove = useCpu((state) => state.move);
+  const choseImage = (move) => {
+    if (move === "ROCK") {
       return rockImage;
-    } else if (userMove === "PAPER") {
+    } else if (move === "PAPER") {
       return paperImage;
-    } else if (userMove === "SCISSORS") {
+    } else if (move === "SCISSORS") {
       return scissorsImage;
     } else {
       return questionMarkImage;
@@ -22,13 +23,13 @@ const Move = () => {
     <div className="bg-[#3d4046] flex flex-row items-center gap-10 p-10">
       <img
         className="w-30 border-3 border-[#6ff4fd] p-5 rounded-full hover:bg-[#4c5057]"
-        src={userImage()}
+        src={choseImage(userMove)}
         alt={"Question Mark"}
       />
       <p className="text-[#75f6fd] text-4xl font-bold">CHOOSE YOUR MOVE!</p>
       <img
         className="w-30 border-3 border-[#6ff4fd] p-5 rounded-full hover:bg-[#4c5057]"
-        src={questionMarkImage}
+        src={choseImage(cpuMove)}
         alt={"Question Mark"}
       />
     </div>
