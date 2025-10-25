@@ -11,6 +11,9 @@ const App = () => {
       <GameElements />
       <Move />
       <WinnerResult winner={"Player"} />
+      <button className="text-white border-2 border-[#72f3f8] hover:bg-[#373c42] pl-5 pr-5 pt-3 pb-3">
+        RESET GAME
+      </button>
     </div>
   );
 };
