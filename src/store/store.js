@@ -6,3 +6,10 @@ export const usePlayer = create((set) => ({
   updateMove: (move) => set({ move: move }),
   increaseScore: () => set((state) => ({ score: state.score + 1 })),
 }));
+
+export const useCpu = create((set) => ({
+  move: "",
+  score: 0,
+  updateMove: (move) => set({ move: move }),
+  increaseScore: () => set((state) => ({ score: state.score + 1 })),
+}));
