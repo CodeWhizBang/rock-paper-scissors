@@ -1,0 +1,8 @@
+import { create } from "zustand";
+
+export const usePlayer = create((set) => ({
+  move: "",
+  score: 0,
+  updateMove: (move) => set({ move: move }),
+  increaseScore: () => set((state) => ({ score: state.score + 1 })),
+}));
