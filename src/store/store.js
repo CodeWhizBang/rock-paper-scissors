@@ -15,6 +15,6 @@ export const useCpu = create((set) => ({
 }));
 
 export const useWinner = create((set) => ({
-  winner: "",
+  winner: "...",
   updateWinner: (winner) => set({ winner: winner }),
 }));
