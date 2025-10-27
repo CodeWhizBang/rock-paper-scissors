@@ -4,8 +4,7 @@ import { useCpu, usePlayer, useWinner } from "../store/store";
 const GameElement = ({ image, title }) => {
   const setPlayerMove = usePlayer((state) => state.updateMove);
   const setCpuMove = useCpu((state) => state.updateMove);
-  const playerMove = usePlayer((state) => state.move);
-  const cpuMove = useCpu((state) => state.move);
+
   const setRoundWinner = useWinner((state) => state.updateWinner);
   const increasePlayerScore = usePlayer((state) => state.increaseScore);
   const increaseCpuScore = useCpu((state) => state.increaseScore);
@@ -14,14 +13,12 @@ const GameElement = ({ image, title }) => {
     const possibleMoves = ["ROCK", "PAPER", "SCISSORS"];
     const randNum = Math.floor(Math.random() * 3);
 
-    const move = possibleMoves[randNum];
-    setCpuMove(move);
-    console.log(playerMove);
-    console.log(cpuMove);
-    decideRoundWinner();
+    const cpuMove = possibleMoves[randNum];
+    setCpuMove(cpuMove);
+    decideRoundWinner(title, cpuMove);
   };
 
-  const decideRoundWinner = () => {
+  const decideRoundWinner = (playerMove, cpuMove) => {
     if (playerMove === cpuMove) {
       setRoundWinner("TIE");
     } else if (
