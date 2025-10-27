@@ -13,3 +13,8 @@ export const useCpu = create((set) => ({
   updateMove: (move) => set({ move: move }),
   increaseScore: () => set((state) => ({ score: state.score + 1 })),
 }));
+
+export const useWinner = create((set) => ({
+  winner: "",
+  updateWinner: (winner) => set({ winner: winner }),
+}));
