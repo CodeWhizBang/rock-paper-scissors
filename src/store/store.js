@@ -16,7 +16,11 @@ export const useCpu = create((set) => ({
   resetScore: () => set((state) => ({ score: (state.score = 0) })),
 }));
 
-export const useWinner = create((set) => ({
+export const useRoundWinner = create((set) => ({
   winner: "...",
+  updateWinner: (winner) => set({ winner: winner }),
+}));
+export const useGameWinner = create((set) => ({
+  winner: null,
   updateWinner: (winner) => set({ winner: winner }),
 }));

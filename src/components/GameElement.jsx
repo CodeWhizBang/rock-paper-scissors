@@ -1,11 +1,11 @@
 import React from "react";
-import { useCpu, usePlayer, useWinner } from "../store/store";
+import { useCpu, usePlayer, useRoundWinner } from "../store/store";
 
 const GameElement = ({ image, title }) => {
   const setPlayerMove = usePlayer((state) => state.updateMove);
   const setCpuMove = useCpu((state) => state.updateMove);
 
-  const setRoundWinner = useWinner((state) => state.updateWinner);
+  const setRoundWinner = useRoundWinner((state) => state.updateWinner);
   const increasePlayerScore = usePlayer((state) => state.increaseScore);
   const increaseCpuScore = useCpu((state) => state.increaseScore);
   const onClickHandler = () => {

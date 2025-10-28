@@ -1,8 +1,8 @@
 import React from "react";
-import { useWinner } from "../store/store";
+import { useRoundWinner } from "../store/store";
 
 const WinnerResult = () => {
-  const winner = useWinner((state) => state.winner);
+  const winner = useRoundWinner((state) => state.winner);
 
   return (
     <div className="flex flex-row">

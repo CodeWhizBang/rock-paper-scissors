@@ -4,7 +4,7 @@ import questionMarkImage from "../assets/faq.png";
 import rockImage from "../assets/rock.png";
 import paperImage from "../assets/hand.png";
 import scissorsImage from "../assets/scissors.png";
-import { useCpu, usePlayer } from "../store/store";
+import { useCpu, useGameWinner, usePlayer } from "../store/store";
 const Move = () => {
   const userMove = usePlayer((state) => state.move);
   const cpuMove = useCpu((state) => state.move);
@@ -12,23 +12,17 @@ const Move = () => {
   const cpuScore = useCpu((state) => state.score);
   const resetUserScore = usePlayer((state) => state.resetScore);
   const resetCpuScore = useCpu((state) => state.resetScore);
-  const [winner, setWinner] = useState("CHOOSE YOUR MOVE!");
+  // const [winner, setWinner] = useState("CHOOSE YOUR MOVE!");
+  const winner = useGameWinner((state) => state.winner);
+  const updateWinner = useGameWinner((state) => state.updateWinner);
 
   useEffect(() => {
-    const reset = () => {
-      resetCpuScore();
-      resetUserScore();
-    };
     if (userScore >= 5) {
-      setWinner("PLAYER WINS!");
-      reset();
+      updateWinner("PLAYER WINS!");
     } else if (cpuScore >= 5) {
-      setWinner("CPU WINS!");
-      reset();
-    } else {
-      setWinner("CHOOSE YOUR MOVE!");
+      updateWinner("CPU WINS!");
     }
-  }, [cpuScore, userScore, resetCpuScore, resetUserScore]);
+  }, [cpuScore, userScore, resetCpuScore, resetUserScore, updateWinner]);
 
   const choseImage = (move) => {
     if (move === "ROCK") {
@@ -41,6 +35,13 @@ const Move = () => {
       return questionMarkImage;
     }
   };
+  const message = () => {
+    if (winner === null) {
+      return "CHOOSE YOUR MOVE!";
+    } else {
+      return winner;
+    }
+  };
   return (
     <div className="bg-[#3d4046] flex flex-row items-center gap-10 p-10">
       <img
@@ -48,7 +49,7 @@ const Move = () => {
         src={choseImage(userMove)}
         alt={"Question Mark"}
       />
-      <p className="text-[#75f6fd] text-4xl font-bold">{winner}</p>
+      <p className="text-[#75f6fd] text-4xl font-bold">{message()}</p>
       <img
         className="w-30 border-3 border-[#6ff4fd] p-5 rounded-full hover:bg-[#4c5057]"
         src={choseImage(cpuMove)}
