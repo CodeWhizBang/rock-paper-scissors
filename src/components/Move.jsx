@@ -1,5 +1,4 @@
-import React, { useEffect, useState } from "react";
-import GameElement from "./GameElement";
+import { useEffect } from "react";
 import questionMarkImage from "../assets/faq.png";
 import rockImage from "../assets/rock.png";
 import paperImage from "../assets/hand.png";
@@ -17,12 +16,9 @@ const Move = () => {
   const cpuScore = useCpu((state) => state.score);
   const resetUserScore = usePlayer((state) => state.resetScore);
   const resetCpuScore = useCpu((state) => state.resetScore);
-  // const [winner, setWinner] = useState("CHOOSE YOUR MOVE!");
   const winner = useGameWinner((state) => state.winner);
   const updateWinner = useGameWinner((state) => state.updateWinner);
-  const updateGameRunning = useGameCondition(
-    (state) => state.updateRunning
-  );
+  const updateGameRunning = useGameCondition((state) => state.updateRunning);
 
   useEffect(() => {
     if (userScore >= 5) {
