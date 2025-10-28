@@ -4,7 +4,12 @@ import questionMarkImage from "../assets/faq.png";
 import rockImage from "../assets/rock.png";
 import paperImage from "../assets/hand.png";
 import scissorsImage from "../assets/scissors.png";
-import { useCpu, useGameWinner, usePlayer } from "../store/store";
+import {
+  useCpu,
+  useGameCondition,
+  useGameWinner,
+  usePlayer,
+} from "../store/store";
 const Move = () => {
   const userMove = usePlayer((state) => state.move);
   const cpuMove = useCpu((state) => state.move);
@@ -15,14 +20,26 @@ const Move = () => {
   // const [winner, setWinner] = useState("CHOOSE YOUR MOVE!");
   const winner = useGameWinner((state) => state.winner);
   const updateWinner = useGameWinner((state) => state.updateWinner);
+  const updateGameRunning = useGameCondition(
+    (state) => state.updateRunning
+  );
 
   useEffect(() => {
     if (userScore >= 5) {
       updateWinner("PLAYER WINS!");
+      updateGameRunning(false);
     } else if (cpuScore >= 5) {
       updateWinner("CPU WINS!");
+      updateGameRunning(false);
     }
-  }, [cpuScore, userScore, resetCpuScore, resetUserScore, updateWinner]);
+  }, [
+    cpuScore,
+    userScore,
+    resetCpuScore,
+    resetUserScore,
+    updateWinner,
+    updateGameRunning,
+  ]);
 
   const choseImage = (move) => {
     if (move === "ROCK") {

@@ -24,3 +24,8 @@ export const useGameWinner = create((set) => ({
   winner: null,
   updateWinner: (winner) => set({ winner: winner }),
 }));
+
+export const useGameCondition = create((set) => ({
+  running: true,
+  updateRunning: (running) => set({ running: running }),
+}));
