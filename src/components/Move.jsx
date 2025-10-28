@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import GameElement from "./GameElement";
 import questionMarkImage from "../assets/faq.png";
 import rockImage from "../assets/rock.png";
@@ -8,6 +8,20 @@ import { useCpu, usePlayer } from "../store/store";
 const Move = () => {
   const userMove = usePlayer((state) => state.move);
   const cpuMove = useCpu((state) => state.move);
+  const userScore = usePlayer((state) => state.score);
+  const cpuScore = useCpu((state) => state.score);
+  const [winner, setWinner] = useState("CHOOSE YOUR MOVE!");
+
+  useEffect(() => {
+    if (userScore >= 5) {
+      setWinner("PLAYER WINS!");
+    } else if (cpuScore >= 5) {
+      setWinner("CPU WINS!");
+    } else {
+      setWinner("CHOOSE YOUR MOVE!");
+    }
+  }, [cpuScore, userScore]);
+
   const choseImage = (move) => {
     if (move === "ROCK") {
       return rockImage;
@@ -26,7 +40,7 @@ const Move = () => {
         src={choseImage(userMove)}
         alt={"Question Mark"}
       />
-      <p className="text-[#75f6fd] text-4xl font-bold">CHOOSE YOUR MOVE!</p>
+      <p className="text-[#75f6fd] text-4xl font-bold">{winner}</p>
       <img
         className="w-30 border-3 border-[#6ff4fd] p-5 rounded-full hover:bg-[#4c5057]"
         src={choseImage(cpuMove)}
