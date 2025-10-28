@@ -10,17 +10,25 @@ const Move = () => {
   const cpuMove = useCpu((state) => state.move);
   const userScore = usePlayer((state) => state.score);
   const cpuScore = useCpu((state) => state.score);
+  const resetUserScore = usePlayer((state) => state.resetScore);
+  const resetCpuScore = useCpu((state) => state.resetScore);
   const [winner, setWinner] = useState("CHOOSE YOUR MOVE!");
 
   useEffect(() => {
+    const reset = () => {
+      resetCpuScore();
+      resetUserScore();
+    };
     if (userScore >= 5) {
       setWinner("PLAYER WINS!");
+      reset();
     } else if (cpuScore >= 5) {
       setWinner("CPU WINS!");
+      reset();
     } else {
       setWinner("CHOOSE YOUR MOVE!");
     }
-  }, [cpuScore, userScore]);
+  }, [cpuScore, userScore, resetCpuScore, resetUserScore]);
 
   const choseImage = (move) => {
     if (move === "ROCK") {
